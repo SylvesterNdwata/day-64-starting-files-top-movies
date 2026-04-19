@@ -208,7 +208,7 @@
         "kind": 6,
         "importPath": "main",
         "description": "main",
-        "peekOfCode": "class MovieForm(FlaskForm):\n    title = StringField('Movie Title', validators=[DataRequired()])\n    # year = IntegerField('Year', validators=[DataRequired()])\n    # description = StringField('Description', validators=[DataRequired()])\n    # rating = FloatField('Rating', validators=[DataRequired()])\n    # ranking = IntegerField('Ranking', validators=[DataRequired()])\n    # review = StringField('Review', validators=[DataRequired()])\n    # img_url = StringField('Image URL', validators=[DataRequired(), URL(message=\"Please enter a valid url.\")])\n    submit = SubmitField('Add Movie')\nclass EditMovieForm(FlaskForm):",
+        "peekOfCode": "class MovieForm(FlaskForm):\n    title = StringField('Movie Title', validators=[DataRequired()])\n    submit = SubmitField('Add Movie')\nclass EditMovieForm(FlaskForm):\n    rating = FloatField('Your rating out of 10 e.g. 7.5',validators=[DataRequired()])\n    review = StringField('Your review', validators=[DataRequired()])\n    submit = SubmitField('Done')\nwith app.app_context():\n    db.create_all()\ndef get_movie(title) -> list:",
         "detail": "main",
         "documentation": {}
     },

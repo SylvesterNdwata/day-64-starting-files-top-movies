@@ -37,12 +37,6 @@ class Movie(db.Model):
 
 class MovieForm(FlaskForm):
     title = StringField('Movie Title', validators=[DataRequired()])
-    # year = IntegerField('Year', validators=[DataRequired()])
-    # description = StringField('Description', validators=[DataRequired()])
-    # rating = FloatField('Rating', validators=[DataRequired()])
-    # ranking = IntegerField('Ranking', validators=[DataRequired()])
-    # review = StringField('Review', validators=[DataRequired()])
-    # img_url = StringField('Image URL', validators=[DataRequired(), URL(message="Please enter a valid url.")])
     submit = SubmitField('Add Movie')
     
 class EditMovieForm(FlaskForm):
