@@ -1,0 +1,315 @@
+[
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "render_template",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "redirect",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "url_for",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "Bootstrap5",
+        "importPath": "flask_bootstrap",
+        "description": "flask_bootstrap",
+        "isExtraImport": true,
+        "detail": "flask_bootstrap",
+        "documentation": {}
+    },
+    {
+        "label": "SQLAlchemy",
+        "importPath": "flask_sqlalchemy",
+        "description": "flask_sqlalchemy",
+        "isExtraImport": true,
+        "detail": "flask_sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DeclarativeBase",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "Mapped",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "mapped_column",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "Integer",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "String",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Float",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "FlaskForm",
+        "importPath": "flask_wtf",
+        "description": "flask_wtf",
+        "isExtraImport": true,
+        "detail": "flask_wtf",
+        "documentation": {}
+    },
+    {
+        "label": "StringField",
+        "importPath": "wtforms",
+        "description": "wtforms",
+        "isExtraImport": true,
+        "detail": "wtforms",
+        "documentation": {}
+    },
+    {
+        "label": "SubmitField",
+        "importPath": "wtforms",
+        "description": "wtforms",
+        "isExtraImport": true,
+        "detail": "wtforms",
+        "documentation": {}
+    },
+    {
+        "label": "IntegerField",
+        "importPath": "wtforms",
+        "description": "wtforms",
+        "isExtraImport": true,
+        "detail": "wtforms",
+        "documentation": {}
+    },
+    {
+        "label": "FloatField",
+        "importPath": "wtforms",
+        "description": "wtforms",
+        "isExtraImport": true,
+        "detail": "wtforms",
+        "documentation": {}
+    },
+    {
+        "label": "DataRequired",
+        "importPath": "wtforms.validators",
+        "description": "wtforms.validators",
+        "isExtraImport": true,
+        "detail": "wtforms.validators",
+        "documentation": {}
+    },
+    {
+        "label": "URL",
+        "importPath": "wtforms.validators",
+        "description": "wtforms.validators",
+        "isExtraImport": true,
+        "detail": "wtforms.validators",
+        "documentation": {}
+    },
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class Base(DeclarativeBase):\n    pass\ndb = SQLAlchemy(model_class=Base)\napp = Flask(__name__)\nSECRET_KEY = os.urandom(32)\napp.config['SECRET_KEY'] = SECRET_KEY\napp.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "Movie",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)\n    title: Mapped[str] = mapped_column(String(250), nullable=False, unique=True)\n    year: Mapped[int] = mapped_column(Integer, nullable=False)\n    description: Mapped[str] = mapped_column(String(500), nullable=False)\n    rating: Mapped[float] = mapped_column(Float, nullable=True)\n    review: Mapped[str] = mapped_column(String(500), nullable=True)\n    img_url: Mapped[str] = mapped_column(String(250), nullable=False)\nclass MovieForm(FlaskForm):",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "MovieForm",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class MovieForm(FlaskForm):\n    title = StringField('Movie Title', validators=[DataRequired()])\n    # year = IntegerField('Year', validators=[DataRequired()])\n    # description = StringField('Description', validators=[DataRequired()])\n    # rating = FloatField('Rating', validators=[DataRequired()])\n    # ranking = IntegerField('Ranking', validators=[DataRequired()])\n    # review = StringField('Review', validators=[DataRequired()])\n    # img_url = StringField('Image URL', validators=[DataRequired(), URL(message=\"Please enter a valid url.\")])\n    submit = SubmitField('Add Movie')\nclass EditMovieForm(FlaskForm):",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "EditMovieForm",
+        "kind": 6,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "class EditMovieForm(FlaskForm):\n    rating = FloatField('Your rating out of 10 e.g. 7.5',validators=[DataRequired()])\n    review = StringField('Your review', validators=[DataRequired()])\n    submit = SubmitField('Done')\nwith app.app_context():\n    db.create_all()\ndef get_movie(title) -> list:\n    tmdb_api_key = \"4624cee13ef52518ecd57733a703c9a7\"\n    url = \"https://api.themoviedb.org/3/search/movie\"\n    params = {",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "get_movie",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def get_movie(title) -> list:\n    tmdb_api_key = \"4624cee13ef52518ecd57733a703c9a7\"\n    url = \"https://api.themoviedb.org/3/search/movie\"\n    params = {\n        \"query\": title,  # type: ignore\n        \"api_key\": tmdb_api_key,\n        \"language\": \"en-US\",\n        \"include_adult\": \"false\"\n    }\n    headers = {",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def home():\n    movies = db.session.execute(db.select(Movie).order_by(Movie.rating.asc())).scalars().all()\n    return render_template(\"index.html\", movies=movies)\n@app.route(\"/add\", methods=['GET', 'POST'])\ndef add_movie():\n    form = MovieForm()\n    if form.validate_on_submit():\n        title = form.title.data  # type: ignore\n        data = get_movie(title)\n        return render_template(\"select.html\", movies=data)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "add_movie",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def add_movie():\n    form = MovieForm()\n    if form.validate_on_submit():\n        title = form.title.data  # type: ignore\n        data = get_movie(title)\n        return render_template(\"select.html\", movies=data)\n    return render_template(\"add.html\", form=form)\n@app.route(\"/edit/<int:movie_id>\", methods=['GET', 'POST'])\ndef edit_movie(movie_id):\n    movie = db.session.execute(db.select(Movie).where(Movie.id == movie_id)).scalar()",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "edit_movie",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def edit_movie(movie_id):\n    movie = db.session.execute(db.select(Movie).where(Movie.id == movie_id)).scalar()\n    form = EditMovieForm()\n    if form.validate_on_submit():\n        movie.rating = form.rating.data    # type: ignore\n        movie.review = form.review.data    # type: ignore\n        db.session.commit()\n        return redirect(url_for('home'))\n    return render_template('edit.html', form=form, movie=movie)\n@app.route(\"/delete/<int:movie_id>\")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "delete_movie",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def delete_movie(movie_id: int):\n    movie = db.session.execute(db.select(Movie).where(Movie.id == movie_id)).scalar()\n    db.session.delete(movie)\n    db.session.commit()\n    return redirect(url_for('home'))\n@app.route(\"/select/<int:movie_id>\")\ndef select_movie(movie_id: int):\n    url = f\"https://api.themoviedb.org/3/movie/{movie_id}\"\n    tmdb_api_key = \"4624cee13ef52518ecd57733a703c9a7\"\n    headers = {",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "select_movie",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def select_movie(movie_id: int):\n    url = f\"https://api.themoviedb.org/3/movie/{movie_id}\"\n    tmdb_api_key = \"4624cee13ef52518ecd57733a703c9a7\"\n    headers = {\n        \"accept\": \"application/json\",\n        \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0NjI0Y2VlMTNlZjUyNTE4ZWNkNTc3MzNhNzAzYzlhNyIsIm5iZiI6MTc3NjU5MDc2Ni4wNzUsInN1YiI6IjY5ZTQ5ZmFkYjZmNTIwYzc2ZTc4MGNlYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.gD3de0lpBvtekSj_YMYqLcunRD__k2iPmlZ1KKaGwCE\"\n    }\n    response = requests.get(url, headers=headers)\n    data = response.json()\n    new_movie = Movie(",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "db = SQLAlchemy(model_class=Base)\napp = Flask(__name__)\nSECRET_KEY = os.urandom(32)\napp.config['SECRET_KEY'] = SECRET_KEY\napp.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "app = Flask(__name__)\nSECRET_KEY = os.urandom(32)\napp.config['SECRET_KEY'] = SECRET_KEY\napp.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)\n    title: Mapped[str] = mapped_column(String(250), nullable=False, unique=True)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "SECRET_KEY = os.urandom(32)\napp.config['SECRET_KEY'] = SECRET_KEY\napp.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)\n    title: Mapped[str] = mapped_column(String(250), nullable=False, unique=True)\n    year: Mapped[int] = mapped_column(Integer, nullable=False)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['SECRET_KEY']",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "app.config['SECRET_KEY'] = SECRET_KEY\napp.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)\n    title: Mapped[str] = mapped_column(String(250), nullable=False, unique=True)\n    year: Mapped[int] = mapped_column(Integer, nullable=False)\n    description: Mapped[str] = mapped_column(String(500), nullable=False)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "app.config['SQLALCHEMY_DATABASE_URI']",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "app.config['SQLALCHEMY_DATABASE_URI'] = \"sqlite:///movies-collection.db\"\nBootstrap5(app)\ndb.init_app(app)\nclass Movie(db.Model):\n    __tablename__ = \"movies\"\n    id: Mapped[int] = mapped_column(Integer, nullable=False, autoincrement=True, primary_key=True)\n    title: Mapped[str] = mapped_column(String(250), nullable=False, unique=True)\n    year: Mapped[int] = mapped_column(Integer, nullable=False)\n    description: Mapped[str] = mapped_column(String(500), nullable=False)\n    rating: Mapped[float] = mapped_column(Float, nullable=True)",
+        "detail": "main",
+        "documentation": {}
+    }
+]
