@@ -8,6 +8,9 @@ from wtforms import StringField, SubmitField, IntegerField, FloatField
 from wtforms.validators import DataRequired, URL
 import requests
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class Base(DeclarativeBase):
     pass
@@ -52,7 +55,7 @@ with app.app_context():
     
     
 def get_movie(title) -> list:
-    tmdb_api_key = "4624cee13ef52518ecd57733a703c9a7"
+    tmdb_api_key = os.environ.get("TMDB_API_KEY")
     url = "https://api.themoviedb.org/3/search/movie"
     
     params = {
@@ -64,7 +67,7 @@ def get_movie(title) -> list:
     
     headers = {
         "accept": "application/json",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0NjI0Y2VlMTNlZjUyNTE4ZWNkNTc3MzNhNzAzYzlhNyIsIm5iZiI6MTc3NjU5MDc2Ni4wNzUsInN1YiI6IjY5ZTQ5ZmFkYjZmNTIwYzc2ZTc4MGNlYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.gD3de0lpBvtekSj_YMYqLcunRD__k2iPmlZ1KKaGwCE"
+        "Authorization": os.environ.get("AUTHORIZATION_KEY")
     }
 
 
@@ -112,11 +115,11 @@ def delete_movie(movie_id: int):
 @app.route("/select/<int:movie_id>")
 def select_movie(movie_id: int):
     url = f"https://api.themoviedb.org/3/movie/{movie_id}"
-    tmdb_api_key = "4624cee13ef52518ecd57733a703c9a7"
+    tmdb_api_key = os.environ.get("TMDB_API_KEY")
     
     headers = {
         "accept": "application/json",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0NjI0Y2VlMTNlZjUyNTE4ZWNkNTc3MzNhNzAzYzlhNyIsIm5iZiI6MTc3NjU5MDc2Ni4wNzUsInN1YiI6IjY5ZTQ5ZmFkYjZmNTIwYzc2ZTc4MGNlYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.gD3de0lpBvtekSj_YMYqLcunRD__k2iPmlZ1KKaGwCE"
+        "Authorization": os.environ.get("AUTHORIZATION_KEY")
     }
     
     response = requests.get(url, headers=headers)
